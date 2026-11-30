@@ -134,6 +134,18 @@ Copy `.env.example` to `.env` for local development. Variables read by the appli
 
 Compose-only host settings (`API_HOST_PORT`, `PROMETHEUS_HOST_PORT`, `GRAFANA_HOST_PORT`, `GRAFANA_ADMIN_PASSWORD`, `RECEIVER_SIGNING_SECRET`) and the benchmark and smoke-test variables are described in the sections that use them and in `docs/`.
 
+Optional variables read only by helper scripts (not by the apps):
+
+| Variable | Used by | Where it applies |
+| -------- | ------- | ---------------- |
+| `SIGNING_COMPOSE_FILE`, `SIGNING_COMPOSE_PROJECT` | `npm run test:signing` | Compose only; file defaults to `docker-compose.yml`, project is optional. CI sets `SIGNING_COMPOSE_FILE=docker-compose.ci.yml`. |
+| `RECEIVER_URL` | `load/receiver-proxy.mjs` | Benchmark receiver proxy (`load/compose.yml` locally, the `receiver-proxy` Pod in the VPS benchmark); default `http://test-receiver:3001/webhooks`. |
+| `GRAFANA_URL` | `scripts/smoke-monitoring.mjs` | VPS monitoring only; overrides the Grafana address from the local login file (must be a local SSH tunnel address). |
+| `SSH_EXECUTABLE` | `scripts/deploy-monitoring.mjs`, `scripts/benchmark-vps.mjs`, `scripts/connect-monitoring.ps1` | VPS only; ssh binary, default `ssh`. |
+| `KUBECTL_BIN` | `scripts/deploy-release.sh` | VPS (K3s) only; kubectl binary, default `sudo k3s kubectl`. |
+| `RELEASE_TEST_BASH` | `npm run test:release` | Bash path for the release tests (default `bash`; Git Bash on Windows). |
+| `VERIFY_BASE` | `npm run verify:check` | Base ref for the diff scan, default `origin/main`. |
+
 ## npm scripts
 
 | Script | Purpose |
@@ -146,7 +158,7 @@ Compose-only host settings (`API_HOST_PORT`, `PROMETHEUS_HOST_PORT`, `GRAFANA_HO
 | `test:smoke`, `test:receiver`, `test:signing`, `test:observability`, `test:worker-crash`, `test:shutdown`, `test:worker-exhaustion` | Compose-based acceptance scripts in `scripts/`. |
 | `test:k8s` | Kubernetes smoke test. |
 | `test:release`, `prepare:release`, `prepare:vps` | Release bundle tests and VPS/release preparation (see `docs/versioned-deployment.md`, `docs/vps-deployment.md`). |
-| `verify:check` | Repository verification helper (`.claude/skills/verify`). |
+| `verify:check`, `verify:signals` | Repository verification helper (`.claude/skills/verify`); `verify:signals` skips the lint/typecheck/test/build gates and only runs the test-weakening scan (CI gate). |
 | `benchmark`, `benchmark:suite`, `benchmark:vps` | Load testing (see below). |
 
 ## Observability
