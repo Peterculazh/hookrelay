@@ -131,6 +131,10 @@ Copy `.env.example` to `.env` for local development. Variables read by the appli
 | `GRPC_PROTO_DIR` | gRPC clients and server | Defaults to `libs/grpc/proto` under the working directory. |
 | `LOG_LEVEL` | API, worker, relay, signer | `info`. |
 | `METRICS_HOST`, `METRICS_PORT` | API, worker, relay, signer | Override the metrics listener (default `0.0.0.0` and the per-app port above). |
+| `SIGNING_COMPOSE_FILE`, `SIGNING_COMPOSE_PROJECT` | `npm run test:signing` | Compose file (default `docker-compose.yml`) and optional project name the signing smoke test targets. |
+| `GRAFANA_URL` | `scripts/smoke-monitoring.mjs` | Overrides the Grafana URL parsed from the monitoring login output. |
+| `SSH_EXECUTABLE` | `scripts/deploy-monitoring.mjs`, `benchmark:vps` | SSH binary for VPS scripts, default `ssh`. |
+| `RELEASE_TEST_BASH` | `npm run test:release` | Bash used by the release tests; defaults to `bash` (Git Bash path on Windows). |
 
 Compose-only host settings (`API_HOST_PORT`, `PROMETHEUS_HOST_PORT`, `GRAFANA_HOST_PORT`, `GRAFANA_ADMIN_PASSWORD`, `RECEIVER_SIGNING_SECRET`) and the benchmark and smoke-test variables are described in the sections that use them and in `docs/`.
 
@@ -146,7 +150,7 @@ Compose-only host settings (`API_HOST_PORT`, `PROMETHEUS_HOST_PORT`, `GRAFANA_HO
 | `test:smoke`, `test:receiver`, `test:signing`, `test:observability`, `test:worker-crash`, `test:shutdown`, `test:worker-exhaustion` | Compose-based acceptance scripts in `scripts/`. |
 | `test:k8s` | Kubernetes smoke test. |
 | `test:release`, `prepare:release`, `prepare:vps` | Release bundle tests and VPS/release preparation (see `docs/versioned-deployment.md`, `docs/vps-deployment.md`). |
-| `verify:check` | Repository verification helper (`.claude/skills/verify`). |
+| `verify:check`, `verify:signals` | Repository verification helper (`.claude/skills/verify`); `verify:signals` runs it with `--signals-only`. |
 | `benchmark`, `benchmark:suite`, `benchmark:vps` | Load testing (see below). |
 
 ## Observability
