@@ -146,7 +146,7 @@ Compose-only host settings (`API_HOST_PORT`, `PROMETHEUS_HOST_PORT`, `GRAFANA_HO
 | `test:smoke`, `test:receiver`, `test:signing`, `test:observability`, `test:worker-crash`, `test:shutdown`, `test:worker-exhaustion` | Compose-based acceptance scripts in `scripts/`. |
 | `test:k8s` | Kubernetes smoke test. |
 | `test:release`, `prepare:release`, `prepare:vps` | Release bundle tests and VPS/release preparation (see `docs/versioned-deployment.md`, `docs/vps-deployment.md`). |
-| `verify:check` | Repository verification helper (`.claude/skills/verify`). |
+| `verify:check`, `verify:signals` | Repository verification helper (`.claude/skills/verify`). `verify:check` runs lint, typecheck, tests and build, then the test-weakening scan; `verify:signals` (`--signals-only`) runs only the scan and is the CI gate. |
 | `benchmark`, `benchmark:suite`, `benchmark:vps` | Load testing (see below). |
 
 ## Observability
