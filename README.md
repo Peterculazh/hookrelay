@@ -132,6 +132,15 @@ Copy `.env.example` to `.env` for local development. Variables read by the appli
 | `LOG_LEVEL` | API, worker, relay, signer | `info`. |
 | `METRICS_HOST`, `METRICS_PORT` | API, worker, relay, signer | Override the metrics listener (default `0.0.0.0` and the per-app port above). |
 
+Script-only variables (not read by the applications):
+
+| Variable | Used by | Where it applies |
+| -------- | ------- | ---------------- |
+| `SIGNING_COMPOSE_FILE` | `npm run test:signing` | Compose file to test; default `docker-compose.yml`. The signer exists only in Compose and CI, so this is never a Kubernetes/VPS setting. |
+| `SSH_EXECUTABLE` | `scripts/deploy-monitoring.mjs`, `npm run benchmark:vps`, `scripts/connect-monitoring.ps1` | SSH binary for the VPS only; default `ssh`. |
+| `GRAFANA_URL` | `scripts/smoke-monitoring.mjs` | VPS monitoring smoke check; overrides the Grafana URL read from the local login file. |
+| `RELEASE_TEST_BASH` | `npm run test:release` | Bash used by the release tests; default `bash` (Git Bash path on Windows). |
+
 Compose-only host settings (`API_HOST_PORT`, `PROMETHEUS_HOST_PORT`, `GRAFANA_HOST_PORT`, `GRAFANA_ADMIN_PASSWORD`, `RECEIVER_SIGNING_SECRET`) and the benchmark and smoke-test variables are described in the sections that use them and in `docs/`.
 
 ## npm scripts
